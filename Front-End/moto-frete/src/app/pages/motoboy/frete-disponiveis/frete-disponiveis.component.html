@@ -1,0 +1,67 @@
+<div class="frete-layout">
+
+  <!-- MAPA -->
+  <mat-card class="map-container">
+
+    <mat-toolbar color="primary">
+      <mat-icon>map</mat-icon>
+      <span class="title">Rota de Corridas</span>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="iniciarNavegacao()" [disabled]="pontos.length <= 1">
+          <mat-icon>navigation</mat-icon>
+          Abrir Google Maps
+        </button>
+      </div>
+
+    </mat-toolbar>
+
+    <google-map class="map" [center]="center" [zoom]="14">
+
+      <map-directions-renderer *ngIf="directionsResult" [directions]="directionsResult!">
+      </map-directions-renderer>
+
+    </google-map>
+
+  </mat-card>
+
+  <section class="frete-list">
+
+    <h2>📦 Fretes disponíveis</h2>
+
+    @if (fretesDisponiveis.length === 0) {
+    <h5 class="mensagem-informativa">Não há fretes..</h5>
+    }
+
+    <mat-card class="frete-card disponivel" *ngFor="let frete of fretesDisponiveis">
+
+      <h3>{{ frete.origem }} → {{ frete.destino }}</h3>
+
+      <div class="info">
+        <span>📏 {{ frete.distanciaKm }} km</span>
+        <span>💰 R$ {{ frete.valor }}</span>
+      </div>
+
+      <div class="actions-card">
+        <button mat-raised-button color="primary" (click)="aceitarFrete(frete)">
+          Aceitar frete
+        </button>
+
+        <button mat-stroked-button color="accent" (click)="detalhesFrete(frete)">
+          {{ freteDetalheAberto === frete.id ? 'Ocultar detalhes' : 'Ver detalhes' }}
+        </button>
+      </div>
+
+      <div class="detalhes" *ngIf="freteDetalheAberto === frete.id">
+        <p><strong>Origem:</strong> {{ frete.origem }}</p>
+        <p><strong>Destino:</strong> {{ frete.destino }}</p>
+        <p><strong>Distância:</strong> {{ frete.distanciaKm }} km</p>
+        <p><strong>Valor:</strong> R$ {{ frete.valor }}</p>
+        <p><strong>Status:</strong> {{ frete.status }}</p>
+      </div>
+
+    </mat-card>
+
+  </section>
+
+</div>

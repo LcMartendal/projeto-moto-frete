@@ -1,0 +1,30 @@
+<form class="form-material" [formGroup]="formLogin" (ngSubmit)="logar()">
+
+  <h2 class="title-form">Login:</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="email" />
+    <mat-error *ngIf="formLogin.get('email')?.invalid && formLogin.get('email')?.touched">
+      Email inválido
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Senha</mat-label>
+    <input matInput type="password" formControlName="senha" />
+    <mat-error *ngIf="formLogin.get('senha')?.invalid && formLogin.get('senha')?.touched">
+      Senha obrigatória
+    </mat-error>
+  </mat-form-field>
+
+  <button class="btn-form" mat-raised-button color="primary" type="submit" [disabled]="formLogin.invalid">
+    Login
+  </button>
+</form>
+
+<!-- Link para cadastro -->
+<div class="cadastro-redirect">
+  <span>Ainda não possui conta?</span>
+  <a mat-button color="accent" routerLink="/auth/cadastro">Cadastrar-se</a>
+</div>

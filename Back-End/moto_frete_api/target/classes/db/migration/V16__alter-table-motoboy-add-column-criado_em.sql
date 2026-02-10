@@ -1,0 +1,3 @@
+-- Migration V16 já aplicada anteriormente.
+-- Script original perdido.
+-- Arquivo recriado apenas para alinhar histórico do Flyway.

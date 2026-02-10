@@ -1,0 +1,109 @@
+<form class="form-material" [formGroup]="formEditar" (ngSubmit)="atualizar()">
+
+  <div class="title-and-btn-editar">
+    <h2 class="title-form">Dados perfil:</h2>
+
+    <button class="btn-form-editar" mat-flat-button color="primary" type="button" (click)="clickNoBotaoEditar()">
+      Editar
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Nome</mat-label>
+    <input matInput formControlName="nome" />
+    <mat-error *ngIf="formEditar.get('nome')?.invalid && formEditar.get('nome')?.touched">
+      Nome obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="login" />
+    <mat-error *ngIf="formEditar.get('login')?.invalid && formEditar.get('login')?.touched">
+      Email inválido
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Senha</mat-label>
+    <input matInput type="password" formControlName="senha" />
+    <mat-error *ngIf="formEditar.get('senha')?.invalid && formEditar.get('senha')?.touched">
+      Senha obrigatória
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Telefone</mat-label>
+    <input matInput type="text" formControlName="nrTelefone" />
+    <mat-error *ngIf="formEditar.get('nrTelefone')?.invalid && formEditar.get('nrTelefone')?.touched">
+      Telefone obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Tipo de Usuário</mat-label>
+    <mat-select formControlName="role">
+      <mat-option value="MOTOBOY">Motoboy</mat-option>
+      <mat-option value="SOLICITANTE_FRETE">Solicitante de Frete</mat-option>
+    </mat-select>
+    <mat-error *ngIf="formEditar.get('role')?.invalid && formEditar.get('role')?.touched">
+      Selecione um tipo
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Campos extras Motoboy -->
+  <ng-container *ngIf="formEditar.get('role')?.value === 'MOTOBOY'">
+    <mat-form-field appearance="outline">
+      <mat-label>CPF</mat-label>
+      <input matInput formControlName="cpf" />
+      <mat-error *ngIf="formEditar.get('cpf')?.invalid && formEditar.get('cpf')?.touched">
+        CPF obrigatório
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Data de Nascimento</mat-label>
+      <input matInput type="date" formControlName="dtNascimento" />
+      <mat-error *ngIf="formEditar.get('dtNascimento')?.invalid && formEditar.get('dtNascimento')?.touched">
+        Data de nascimento obrigatória
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Modelo do Veículo</mat-label>
+      <input matInput formControlName="modeloVeiculo" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Placa do Veículo</mat-label>
+      <input matInput formControlName="placaVeiculo" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Ano do Veículo</mat-label>
+      <input matInput type="number" formControlName="anoVeiculo" />
+    </mat-form-field>
+  </ng-container>
+
+  <!-- Campos extras Solicitante de Frete -->
+  <ng-container *ngIf="formEditar.get('role')?.value === 'SOLICITANTE_FRETE'">
+    <mat-form-field appearance="outline">
+      <mat-label>CPF/CNPJ</mat-label>
+      <input matInput formControlName="cpfOuCnpj" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Data de Nascimento</mat-label>
+      <input matInput type="date" formControlName="dtNascimento" />
+    </mat-form-field>
+  </ng-container>
+
+  <button class="btn-form" mat-raised-button color="primary" type="submit"
+    [disabled]="formEditar.invalid || !edicaoAtivada">
+    Salvar informações
+  </button>
+
+  <button class="btn-form-del" mat-raised-button  type="button" (click)="deletarConta()">
+    Deletar conta
+  </button>
+</form>

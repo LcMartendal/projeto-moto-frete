@@ -1,0 +1,29 @@
+<section class="frete-form card">
+  <h2 class="title">Novo Frete</h2>
+
+  <form [formGroup]="formFrete" (ngSubmit)="adicionarFrete()">
+    <mat-form-field appearance="outline">
+      <mat-label>Origem</mat-label>
+      <input matInput formControlName="origem" placeholder="Cidade de origem">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Destino</mat-label>
+      <input matInput formControlName="destino" placeholder="Cidade de destino">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Descrição</mat-label>
+      <textarea matInput formControlName="descricao"></textarea>
+    </mat-form-field>
+
+    <div class="form-info" *ngIf="frete?.distanciaKm && frete?.valor">
+      <span>📏 {{ frete?.distanciaKm }} km</span>
+      <span>💰 R$ {{ frete?.valor }}</span>
+    </div>
+
+    <button mat-raised-button color="primary" type="submit" [disabled]="formFrete.invalid || loading">
+      Criar Frete
+    </button>
+  </form>
+</section>

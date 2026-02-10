@@ -1,0 +1,16 @@
+<div class="layout">
+
+  <mat-nav-list class="sidebar">
+    <mat-toolbar color="primary">Fretes</mat-toolbar>
+
+    <a mat-list-item routerLink="novo" routerLinkActive="active">➕ Novo Frete</a>
+    <a mat-list-item routerLink="fretes-pendentes" routerLinkActive="active">⏳ Pendentes</a>
+    <a mat-list-item routerLink="fretes-aceitos" routerLinkActive="active">✅ Aceitos</a>
+    <a mat-list-item routerLink="fretes-concluidos" routerLinkActive="active">🏁 Concluídos</a>
+  </mat-nav-list>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

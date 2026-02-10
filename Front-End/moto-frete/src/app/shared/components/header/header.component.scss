@@ -1,0 +1,39 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 64px; // altura padrão do toolbar Material
+  position: fixed; // fixo no topo
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1002; // maior que sidebar para ficar por cima
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  .title-header {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .spacer {
+    flex: 1 1 auto; // empurra os botões para a direita
+  }
+
+  .buttons-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    button {
+      font-weight: 500;
+    }
+
+    .profile-pic {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-left: 8px;
+      object-fit: cover;
+    }
+  }
+}

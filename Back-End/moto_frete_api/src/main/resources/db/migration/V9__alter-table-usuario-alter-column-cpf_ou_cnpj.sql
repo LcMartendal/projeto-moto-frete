@@ -1,0 +1,2 @@
+ALTER TABLE usuario
+ALTER COLUMN cpf_ou_cnpj SET NOT NULL;

@@ -1,0 +1,80 @@
+.frete-list {
+  padding: 16px;
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  /* GRID → cards lado a lado */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Card */
+.frete-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  transition: 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  h3 {
+    margin: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: #555;
+  }
+}
+
+/* Status */
+.status-bar {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 999px;
+}
+
+/* Aceito */
+.status-bar.aceito {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.frete-card.aceito {
+  border-left: 6px solid #4caf50;
+}
+
+/* Responsivo */
+@media (max-width: 1100px) {
+  .frete-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .frete-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mensagem-informativa {
+  font-size: 20px;
+  font-weight: 500;
+  position: absolute;
+  left: 250px;
+  top: 100px;
+}

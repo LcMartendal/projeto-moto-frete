@@ -1,0 +1,2 @@
+ALTER TABLE frete
+ADD COLUMN descricao TEXT NOT NULL DEFAULT '';

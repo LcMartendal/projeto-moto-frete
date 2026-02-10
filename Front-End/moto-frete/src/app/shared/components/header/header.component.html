@@ -1,0 +1,19 @@
+<mat-toolbar color="primary" class="app-header">
+  <span class="title-header">Moto Fretes</span>
+  <span class="spacer"></span>
+
+  <div class="buttons-header">
+    <ng-container class="usuario-logado" *ngIf="hasUser">
+      <button mat-button color="accent" (click)="irParaPaginaFrete()">Frete</button>
+      <button mat-button color="accent" routerLink="/perfil">Perfil</button>
+      <button mat-button color="warn" (click)="logout()">Sair da conta</button>
+      <img class="profile-pic" src="" alt="Foto de perfil">
+    </ng-container>
+
+    <ng-container class="usuario-nao-logado" *ngIf="!hasUser">
+      <button mat-button color="accent" routerLink="/home">Ir para home</button>
+      <button mat-button color="accent" routerLink="/auth/cadastro">Cadastre-se</button>
+      <button mat-button color="accent" routerLink="/auth/login">Login</button>
+    </ng-container>
+  </div>
+</mat-toolbar>

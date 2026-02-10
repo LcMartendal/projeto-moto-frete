@@ -1,0 +1,83 @@
+.form-material {
+  max-width: 600px;
+  min-width: 3200px;  // largura mínima para não ficar espremido
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.05); // borda quase transparente
+  border-radius: 20px;
+  background-color: #fff; // mantém o fundo limpo
+  padding: 20px;
+
+  h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  button {
+    margin-top: 1rem;
+    width: 100%;
+  }
+
+  a {
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .form-material {
+    margin: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .form-material {
+    min-width: 320px;
+    max-width: 480px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .form-material {
+    min-width: 400px;
+    max-width: 600px;
+  }
+}
+
+
+.login-redirect {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.1rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #555;
+
+  a {
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+}
+
+.btn-form {
+  font-size: 1.05rem;
+}
+
+.title-form {
+  font-weight: 550;
+}
+
+.title-inf-veiculo {
+    font-weight: 450;
+    
+}

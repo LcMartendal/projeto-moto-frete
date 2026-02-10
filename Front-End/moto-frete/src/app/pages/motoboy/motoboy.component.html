@@ -1,0 +1,39 @@
+<mat-sidenav-container class="container">
+
+  <!-- SIDEBAR -->
+  <mat-sidenav mode="side" opened disableClose class="sidenav">
+    <div class="logo">
+      <mat-icon>two_wheeler</mat-icon>
+      <span>MotoFrete</span>
+    </div>
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="fretes-disponiveis" routerLinkActive="active">
+        📦 Fretes disponíveis
+      </a>
+
+      <a mat-list-item routerLink="relatorios" routerLinkActive="active">
+        📊 Relatórios
+      </a>
+
+      <a mat-list-item routerLink="metas" routerLinkActive="active">
+        🎯 Metas
+      </a>
+
+      <a mat-list-item routerLink="historico-corridas" routerLinkActive="active">
+        🏁 Histórico
+      </a>
+    </mat-nav-list>
+
+    <button mat-raised-button color="primary" class="start-btn" routerLink="corridas">
+      <mat-icon>play_arrow</mat-icon>
+      Começar Corridas
+    </button>
+  </mat-sidenav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <mat-sidenav-content class="content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

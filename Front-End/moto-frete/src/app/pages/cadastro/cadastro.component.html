@@ -1,0 +1,139 @@
+<form class="form-material" [formGroup]="formCadastro" (ngSubmit)="cadastrar()">
+
+  <h2 class="title-form">Cadastro:</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Nome</mat-label>
+    <input matInput formControlName="nome" />
+    <mat-error *ngIf="formCadastro.get('nome')?.invalid && formCadastro.get('nome')?.touched">
+      Nome obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" formControlName="login" />
+    <mat-error *ngIf="formCadastro.get('login')?.invalid && formCadastro.get('login')?.touched">
+      Email inválido
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Senha</mat-label>
+    <input matInput type="password" formControlName="senha" />
+    <mat-error *ngIf="formCadastro.get('senha')?.invalid && formCadastro.get('senha')?.touched">
+      Senha obrigatória
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Telefone</mat-label>
+    <input matInput type="text" formControlName="nrTelefone" />
+    <mat-error *ngIf="formCadastro.get('nrTelefone')?.invalid && formCadastro.get('nrTelefone')?.touched">
+      Telefone obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Tipo de Usuário</mat-label>
+    <mat-select formControlName="role">
+      <mat-option value="MOTOBOY">Motoboy</mat-option>
+      <mat-option value="SOLICITANTE_FRETE">Solicitante de Frete</mat-option>
+    </mat-select>
+    <mat-error *ngIf="formCadastro.get('role')?.invalid && formCadastro.get('role')?.touched">
+      Selecione um tipo
+    </mat-error>
+  </mat-form-field>
+
+  <!-- Campos extras Motoboy -->
+  <ng-container *ngIf="formCadastro.get('role')?.value === 'MOTOBOY'">
+    <mat-form-field appearance="outline">
+      <mat-label>CPF</mat-label>
+      <input matInput formControlName="cpf" maxlength="11"/>
+
+      <mat-error *ngIf="formCadastro.get('cpf')?.invalid && formCadastro.get('cpf')?.touched">
+        CPF obrigatório
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Data de Nascimento</mat-label>
+      <input matInput [matDatepicker]="pickerNascimento" formControlName="dtNascimento" />
+      <mat-datepicker-toggle matSuffix [for]="pickerNascimento">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerNascimento></mat-datepicker>
+
+      <mat-error *ngIf="formCadastro.get('dtNascimento')?.invalid && formCadastro.get('dtNascimento')?.touched">
+        Data de nascimento obrigatória
+      </mat-error>
+    </mat-form-field>
+
+    <ng-container>
+
+      <h3 class="title-inf-veiculo">Informações do veículo:</h3>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Modelo do Veículo</mat-label>
+        <input matInput formControlName="modeloVeiculo" />
+
+        <mat-error *ngIf="formCadastro.get('modeloVeiculo')?.invalid && formCadastro.get('modeloVeiculo')?.touched">
+          Modelo do veículo é obrigatório
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Placa do Veículo</mat-label>
+        <input matInput formControlName="placaVeiculo" />
+
+        <mat-error *ngIf="formCadastro.get('placaVeiculo')?.invalid && formCadastro.get('placaVeiculo')?.touched">
+          Placa do veículo é obrigatório
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Ano do Veículo</mat-label>
+        <input matInput type="number" formControlName="anoVeiculo" />
+
+        <mat-error *ngIf="formCadastro.get('anoVeiculo')?.invalid && formCadastro.get('anoVeiculo')?.touched">
+          Ano do veículo é obrigatório
+        </mat-error>
+      </mat-form-field>
+    </ng-container>
+  </ng-container>
+
+  <!-- Campos extras Solicitante de Frete -->
+  <ng-container *ngIf="formCadastro.get('role')?.value === 'SOLICITANTE_FRETE'">
+
+    <mat-form-field appearance="outline">
+      <mat-label>CPF/CNPJ</mat-label>
+      <input matInput formControlName="cpfOuCnpj" maxlength="14" />
+
+      <mat-error *ngIf="formCadastro.get('cpfOuCnpj')?.invalid && formCadastro.get('cpfOuCnpj')?.touched">
+        CPF/CNPJ obrigatório
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Data de Nascimento</mat-label>
+      <input matInput [matDatepicker]="pickerNascimento" formControlName="dtNascimento" />
+      <mat-datepicker-toggle matSuffix [for]="pickerNascimento">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerNascimento></mat-datepicker>
+
+      <mat-error *ngIf="formCadastro.get('dtNascimento')?.invalid && formCadastro.get('dtNascimento')?.touched">
+        Data de nascimento obrigatória
+      </mat-error>
+    </mat-form-field>
+
+  </ng-container>
+
+  <button class="btn-form" mat-raised-button color="primary" type="submit" [disabled]="formCadastro.invalid">
+    Cadastrar
+  </button>
+</form>
+
+<!-- Link para login -->
+<div class="login-redirect">
+  <span>Já possui conta?</span>
+  <a mat-button color="accent" routerLink="/auth/login"> Login</a>
+</div>

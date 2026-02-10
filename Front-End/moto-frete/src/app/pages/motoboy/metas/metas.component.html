@@ -1,0 +1,31 @@
+<h1>🎯 Metas</h1>
+<p class="subtitle">Acompanhe seu progresso mensal</p>
+
+<div class="cards">
+
+  <mat-card>
+    <mat-card-title>Meta de Corridas</mat-card-title>
+    <mat-card-content>
+      <mat-progress-bar
+        mode="determinate"
+        [value]="0">
+      </mat-progress-bar>
+
+      <small><!-- ex: 30 de 50 corridas --></small>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card>
+    <mat-card-title>Meta de Ganhos</mat-card-title>
+    <mat-card-content>
+      <mat-progress-bar
+        mode="determinate"
+        color="accent"
+        [value]="0">
+      </mat-progress-bar>
+
+      <small><!-- ex: R$ 2.000 de R$ 3.000 --></small>
+    </mat-card-content>
+  </mat-card>
+
+</div>

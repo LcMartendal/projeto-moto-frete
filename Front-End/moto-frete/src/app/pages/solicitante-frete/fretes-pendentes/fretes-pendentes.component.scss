@@ -1,0 +1,85 @@
+.frete-list {
+  padding: 16px;
+
+  h2 {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  /* GRID → um do lado do outro */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* 3 por linha */
+  gap: 20px;
+}
+
+/* Card */
+.frete-card {
+  padding: 16px;
+  border-radius: 12px;
+  transition: 0.2s ease;
+  background: #fff;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  h3 {
+    margin: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .info {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    color: #555;
+  }
+
+  mat-card-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+/* Status */
+.status-bar {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 999px;
+}
+
+.status-bar.pendente {
+  background-color: #ff9800;
+  color: #fff;
+}
+
+.frete-card.pendente {
+  border-left: 6px solid #ff9800;
+}
+
+/* Responsivo */
+@media (max-width: 1100px) {
+  .frete-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .frete-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mensagem-informativa {
+  font-size: 20px;
+  font-weight: 500;
+  position: absolute;
+  left: 250px;
+  top: 100px;
+}

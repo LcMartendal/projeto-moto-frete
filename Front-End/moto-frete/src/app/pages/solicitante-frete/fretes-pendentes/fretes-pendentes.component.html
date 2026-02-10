@@ -1,0 +1,37 @@
+<section class="frete-list">
+
+  @if (fretesPendentes.length === 0) {
+    <h5 class="mensagem-informativa">Não há fretes..</h5>
+  }
+
+  <mat-card class="frete-card pendente" *ngFor="let frete of fretesPendentes">
+
+    <div class="status-bar pendente">PENDENTE</div>
+
+    <h3>{{ frete.origem }} → {{ frete.destino }}</h3>
+
+    <div class="info">
+      <span>📏 {{ frete.distanciaKm }} km</span>
+      <span>💰 R$ {{ frete.valor }}</span>
+    </div>
+
+    <mat-card-actions>
+      <button mat-button color="warn" (click)="apagarFrete(frete)">
+        Excluir
+      </button>
+    </mat-card-actions>
+
+    <button mat-stroked-button color="primary" (click)="detalhesFrete(frete)">
+      {{ freteDetalheAberto === frete.id ? 'Ocultar detalhes' : 'Ver detalhes' }}
+    </button>
+
+    <div class="detalhes" *ngIf="freteDetalheAberto === frete.id">
+      <p><strong>Origem:</strong> {{ frete.origem }}</p>
+      <p><strong>Destino:</strong> {{ frete.destino }}</p>
+      <p><strong>Distância:</strong> {{ frete.distanciaKm }} km</p>
+      <p><strong>Valor:</strong> R$ {{ frete.valor }}</p>
+      <p><strong>Status:</strong> Pendente</p>
+    </div>
+
+  </mat-card>
+</section>

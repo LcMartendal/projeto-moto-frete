@@ -1,0 +1,24 @@
+.subtitle {
+  margin-bottom: 2rem;
+  color: #666;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+mat-card {
+  padding: 1rem;
+
+  small {
+    display: block;
+    margin-top: 0.5rem;
+    color: #666;
+  }
+
+  strong {
+    font-size: 1.4rem;
+  }
+}
